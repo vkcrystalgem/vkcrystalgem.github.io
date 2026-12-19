@@ -1,0 +1,96 @@
+name: Publish Jade Table to GitHub Pages
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-jade-table
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Find the latest successful release request
+        id: request
+        shell: bash
+        run: |
+          requests_url='https://api.github.com/repos/vkcrystalgem/JadeTable/actions/workflows/publish-pages.yml/runs?status=success&per_page=1'
+          source_commit=$(curl --fail --silent --show-error --retry 2 -H 'Cache-Control: no-cache' "$requests_url" | jq -r '.workflow_runs[0].head_sha // empty')
+          if [[ -z "$source_commit" ]]; then
+            echo "No Jade Table release is queued."
+          elif [[ "$source_commit" =~ ^[0-9a-f]{40}$ ]]; then
+            printf 'commit=%s\n' "$source_commit" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::The deployment request did not contain a valid commit SHA."
+            exit 1
+          fi
+
+      - name: Check out the Pages publishing branch
+        if: steps.request.outputs.commit != ''
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: master
+
+      - name: Publish the game files
+        if: steps.request.outputs.commit != ''
+        shell: bash
+        env:
+          SOURCE_COMMIT: ${{ steps.request.outputs.commit }}
+        run: |
+          if [[ -f JadeTable/version.json ]] && [[ "$(jq -r .sourceCommit JadeTable/version.json)" == "$SOURCE_COMMIT" ]]; then
+            echo "Jade Table already contains commit $SOURCE_COMMIT."
+            exit 0
+          fi
+
+          source_dir=$(mktemp -d "$RUNNER_TEMP/jade-table.XXXXXX")
+          git -C "$source_dir" init --quiet
+          git -C "$source_dir" fetch --quiet --no-tags --depth=1 https://github.com/vkcrystalgem/JadeTable.git "$SOURCE_COMMIT"
+
+          files=(
+            index.html style.css tiles.css app.js engine.js game-ui.js
+            locale.js tiles.js winning-examples.js assets
+          )
+          git rm -rq --ignore-unmatch -- JadeTable
+          mkdir -p JadeTable
+          git -C "$source_dir" archive "$SOURCE_COMMIT" "${files[@]}" | tar -xf - -C JadeTable
+          printf '{"sourceCommit":"%s"}\n' "$SOURCE_COMMIT" > JadeTable/version.json
+          git add -A -- JadeTable
+
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Publish Jade Table $SOURCE_COMMIT"
+          git push origin HEAD:refs/heads/master
+
+      - name: Request the GitHub Pages build
+        if: steps.request.outputs.commit != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current_commit=$(git rev-parse HEAD)
+          builds="repos/$GITHUB_REPOSITORY/pages/builds"
+          for attempt in {1..12}; do
+            latest=$(gh api "$builds/latest")
+            build_commit=$(jq -r .commit <<< "$latest")
+            build_status=$(jq -r .status <<< "$latest")
+
+            if [[ "$build_commit" == "$current_commit" && "$build_status" =~ ^(queued|building|built)$ ]]; then
+              echo "GitHub Pages build status: $build_status."
+              exit 0
+            fi
+            if [[ "$build_status" != 'queued' && "$build_status" != 'building' ]]; then
+              gh api --method POST "$builds" --jq '{status, url}'
+              exit 0
+            fi
+            if [[ "$attempt" -lt 12 ]]; then sleep 5; fi
+          done
+          echo "::error::A previous GitHub Pages build is still running."
+          exit 1
