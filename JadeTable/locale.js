@@ -266,57 +266,227 @@
     ['kongDraw', 1, ['Win on the replacement tile after declaring a kong.', '開槓後補入的牌剛好食糊。', '开杠后补进的牌刚好胡牌。']]
   ];
 
-  const handDescriptions = {
-    chicken: [
-      'A discarded North completes the pair alongside four chows. With chicken hands allowed, this 0-fan win earns 3 points from the discarder.',
-      '別家打出的北風湊成對子，配上四組順子。允許雞糊時，這副零番牌可食糊，由出銃者付 3 分。',
-      '别家打出的北风凑成对子，配上四组顺子。允许鸡胡时，这副零番牌可胡牌，由放铳者付 3 分。'
-    ],
-    selfDraw: [
-      'Draw a Green Dragon to complete the pair. Self-draw earns 1 fan, so each opponent pays 2 points.',
-      '摸到發財湊成對子。自摸得 1 番，其他三家各付 2 分。',
-      '摸到发财凑成对子。自摸得 1 番，其他三家各付 2 分。'
-    ],
-    allPungs: [
-      'A discarded West completes the pair. All four sets are pungs, earning 3 fan.',
-      '別家打出的西風湊成對子。全手四組面子都是刻子，得 3 番。',
-      '别家打出的西风凑成对子。全手四组面子都是刻子，得 3 番。'
-    ],
-    halfFlush: [
-      'A discarded Red Dragon completes the pair. Four character chows plus the dragon pair earn 3 fan.',
-      '別家打出的紅中湊成對子。四組萬子順子配一對字牌，得 3 番。',
-      '别家打出的红中凑成对子。四组万子顺子配一对字牌，得 3 番。'
-    ],
-    fullFlush: [
-      'A discarded 9 Bamboo completes the pair. All 14 tiles are bamboo, earning 6 fan.',
-      '別家打出的九索湊成對子。全手 14 張牌都是索子，得 6 番。',
-      '别家打出的九条凑成对子。全手 14 张牌都是条子，得 6 番。'
-    ],
-    sevenPairs: [
-      'A discarded Red Dragon completes the seventh pair. The seven distinct pairs earn 4 fan.',
-      '別家打出的紅中湊成第七對。七對各用不同款的牌，得 4 番。',
-      '别家打出的红中凑成第七对。七对各用不同种类的牌，得 4 番。'
-    ],
-    dragon: [
-      'A discarded North completes the pair. A pung of Red Dragons earns 1 fan.',
-      '別家打出的北風湊成對子。紅中刻子得 1 番。',
-      '别家打出的北风凑成对子。红中刻子得 1 番。'
-    ],
-    seatWind: [
-      'A discarded Green Dragon completes the pair. The South pung matches the winner’s seat wind and earns 1 fan.',
-      '別家打出的發財湊成對子。南風刻子與勝者的門風相同，得 1 番。',
-      '别家打出的发财凑成对子。南风刻子与胜者的门风相同，得 1 番。'
-    ],
-    roundWind: [
-      'A discarded West completes the pair. The East pung matches the prevailing wind and earns 1 fan.',
-      '別家打出的西風湊成對子。東風刻子與圈風相同，得 1 番。',
-      '别家打出的西风凑成对子。东风刻子与圈风相同，得 1 番。'
-    ],
-    kongDraw: [
-      'After a 9 Dots kong, the replacement North completes the pair. The kong draw and self-draw earn 1 fan each, for 2 fan.',
-      '開九筒槓後補到北風，湊成對子。槓上開花和自摸各得 1 番，共 2 番。',
-      '开九筒杠后补到北风，凑成对子。杠上开花和自摸各得 1 番，共 2 番。'
-    ]
+  const handExamples = {
+    chicken: [{
+      title: ['Four chows and a pair', '四順一對', '四顺一对'],
+      description: [
+        'A discarded North completes the pair alongside four chows. With chicken hands allowed, this 0-fan win earns 3 points from the discarder.',
+        '別家打出的北風湊成對子，配上四組順子。允許雞糊時，這副零番牌可食糊，由出銃者付 3 分。',
+        '别家打出的北风凑成对子，配上四组顺子。允许鸡胡时，这副零番牌可胡牌，由放铳者付 3 分。'
+      ]
+    }, {
+      title: ['Guest wind pung', '客風刻子', '客风刻子'],
+      description: [
+        'A discarded 4 Bamboo fills the 3–4–5 chow. South is a guest wind at the West seat in the East round. The West pair is worth 0 fan, so the hand scores 0.',
+        '食別家打出的四索，湊成三、四、五索。南風是客風，西風只做將眼，全手零番。',
+        '别家打出的四条补成三、四、五条顺子。南风是客风，西风只作将牌，全手零番。'
+      ]
+    }, {
+      title: ['White Dragon pair', '白板做將', '白板作将'],
+      description: [
+        'A discarded White Dragon makes the pair. Only a dragon pung or kong earns the dragon bonus. This complete hand scores 0 fan.',
+        '食別家打出的白板做將眼。三元牌要成刻子或槓先有番，這副牌得零番。',
+        '别家打出的白板凑成将牌。三元牌组成刻子或杠才计番，这副牌得零番。'
+      ]
+    }],
+    selfDraw: [{
+      title: ['Draw to complete the pair', '自摸將眼', '自摸将牌'],
+      description: [
+        'Drawing a Green Dragon completes the pair. Self-draw earns 1 fan, so each opponent pays 2 points.',
+        '摸到發財湊成對子。自摸得 1 番，其他三家各付 2 分。',
+        '摸到发财凑成对子。自摸得 1 番，其他三家各付 2 分。'
+      ]
+    }, {
+      title: ['Draw to complete a chow', '自摸補成順子', '自摸补成顺子'],
+      description: [
+        'Drawing 2 Dots completes the 2–3–4 chow. The draw earns 1 fan.',
+        '摸到二筒，湊成二、三、四筒的順子。自摸得 1 番。',
+        '摸到二筒，凑成二、三、四筒的顺子。自摸得 1 番。'
+      ]
+    }, {
+      title: ['Draw to complete a dragon pung', '自摸湊成白板刻子', '自摸凑成白板刻子'],
+      description: [
+        'Drawing a White Dragon makes the pung. Self-draw and the dragon pung each earn 1 fan, for 2 fan.',
+        '摸到白板，湊成一組白板刻子。自摸和白板刻子各計 1 番，共 2 番。',
+        '摸到白板，凑成一组白板刻子。自摸和白板刻子各计 1 番，共 2 番。'
+      ]
+    }],
+    allPungs: [{
+      title: ['Four pungs', '四組刻子', '四组刻子'],
+      description: [
+        'A discarded West completes the pair. All four sets are pungs, earning 3 fan.',
+        '別家打出的西風湊成對子。全手四組都是刻子，得 3 番。',
+        '别家打出的西风凑成对子。全手四组都是刻子，得 3 番。'
+      ]
+    }, {
+      title: ['Two dragon pungs', '兩組三元牌刻子', '两组三元牌刻子'],
+      description: [
+        'A discarded 8 Dots completes the pair. All pungs earns 3 fan, and the Green and White Dragon pungs earn 1 each, for 5 fan.',
+        '食別家打出的八筒做將。對對糊得 3 番，發財和白板刻子各加 1 番，共 5 番。',
+        '别家打出的八筒凑成将牌。碰碰胡得 3 番，发财和白板刻子各加 1 番，共 5 番。'
+      ]
+    }, {
+      title: ['Three pungs and a kong', '三刻一槓', '三刻一杠'],
+      description: [
+        'Drawing 8 Characters completes a pung. The earlier 1 Bamboo kong counts as one of the four sets. All pungs and self-draw give 3 + 1 = 4 fan.',
+        '摸到八萬湊成刻子。之前開的一索槓也算一組，對對糊 3 番加自摸 1 番，共 4 番。',
+        '摸到八万凑成刻子。先前开的一条杠也算一组，碰碰胡 3 番加自摸 1 番，共 4 番。'
+      ]
+    }],
+    halfFlush: [{
+      title: ['Characters with a dragon pair', '萬子配紅中一對', '万子配红中一对'],
+      description: [
+        'A discarded Red Dragon completes the pair. Four character chows with the dragon pair earn 3 fan for half flush.',
+        '別家打出的紅中湊成對子。四組萬子順子配一對字牌，混一色得 3 番。',
+        '别家打出的红中凑成对子。四组万子顺子配一对字牌，混一色得 3 番。'
+      ]
+    }, {
+      title: ['Bamboo with a seat-wind pung', '索子配門風刻子', '条子配门风刻子'],
+      description: [
+        'A discarded 9 Bamboo completes the 7–8–9 chow. Bamboo with honors earns 3 fan for half flush. The North seat-wind pung adds 1, for 4 fan.',
+        '食別家打出的九索，湊成七、八、九索。索子配字牌得混一色 3 番，北家有北風刻子再加 1 番，共 4 番。',
+        '别家打出的九条补成七、八、九条顺子。条子配字牌得混一色 3 番，北家的北风刻子再加 1 番，共 4 番。'
+      ]
+    }, {
+      title: ['Dots with the prevailing wind', '筒子配圈風刻子', '筒子配圈风刻子'],
+      description: [
+        'Drawing a White Dragon completes the pair. Dots with honors earn 3 fan for half flush, the East round-wind pung adds 1, and self-draw adds 1, for 5 fan.',
+        '摸到白板做將眼。筒子配字牌有混一色 3 番，東風圈的東風刻子加 1 番，自摸再加 1 番，共 5 番。',
+        '摸到白板凑成将牌。筒子配字牌得混一色 3 番，东风圈的东风刻子加 1 番，自摸再加 1 番，共 5 番。'
+      ]
+    }],
+    fullFlush: [{
+      title: ['Bamboo only', '一手索子', '一手条子'],
+      description: [
+        'A discarded 9 Bamboo completes the pair. All 14 tiles are bamboo, earning 6 fan for full flush.',
+        '別家打出的九索湊成對子。全手 14 張牌都是索子，清一色得 6 番。',
+        '别家打出的九条凑成对子。全手 14 张牌都是条子，清一色得 6 番。'
+      ]
+    }, {
+      title: ['Self-draw in dots', '一手筒子自摸', '一手筒子自摸'],
+      description: [
+        'Drawing 3 Dots completes the 1–2–3 chow. Dots alone earn 6 fan for full flush, and self-draw adds 1, for 7 fan.',
+        '摸到三筒，湊成一、二、三筒。全手都是筒子，清一色 6 番加自摸 1 番，共 7 番。',
+        '摸到三筒，凑成一、二、三筒的顺子。全手都是筒子，清一色 6 番加自摸 1 番，共 7 番。'
+      ]
+    }, {
+      title: ['All pungs in one suit', '清一色兼對對糊', '清一色加碰碰胡'],
+      description: [
+        'A discarded 9 Characters completes the pair. Full flush and all pungs give 6 + 3 = 9 fan, capped at 8.',
+        '食別家打出的九萬做將。清一色 6 番加對對糊 3 番，共 9 番，按 8 番上限結算。',
+        '别家打出的九万凑成将牌。清一色 6 番加碰碰胡 3 番，共 9 番，按 8 番上限结算。'
+      ]
+    }],
+    sevenPairs: [{
+      title: ['Seven different pairs', '七對各不相同', '七对各不相同'],
+      description: [
+        'A discarded Red Dragon completes the seventh pair. The seven distinct pairs earn 4 fan.',
+        '別家打出的紅中湊成第七對。七對各用不同款的牌，得 4 番。',
+        '别家打出的红中凑成第七对。七对各用不同种类的牌，得 4 番。'
+      ]
+    }, {
+      title: ['Seven pairs in one suit', '清一色七對子', '清一色七对子'],
+      description: [
+        'A discarded 8 Dots completes the seventh pair. Seven pairs in dots earn 4 fan for seven pairs and 6 for full flush. The 10 fan are capped at 8.',
+        '食別家打出的八筒，湊成第七對。七對子 4 番加清一色 6 番，共 10 番，按 8 番上限結算。',
+        '别家打出的八筒凑成第七对。七对子 4 番加清一色 6 番，共 10 番，按 8 番上限结算。'
+      ]
+    }, {
+      title: ['Draw the seventh pair', '自摸第七對', '自摸第七对'],
+      description: [
+        'Drawing a White Dragon completes the seventh distinct pair. Seven pairs earns 4 fan and self-draw adds 1, for 5 fan.',
+        '摸到白板，湊成第七對。七對子 4 番加自摸 1 番，共 5 番。',
+        '摸到白板，凑成第七对。七对子 4 番加自摸 1 番，共 5 番。'
+      ]
+    }],
+    dragon: [{
+      title: ['Red Dragon pung', '紅中刻子', '红中刻子'],
+      description: [
+        'A discarded North completes the pair. A pung of Red Dragons earns 1 fan.',
+        '別家打出的北風湊成對子。紅中刻子得 1 番。',
+        '别家打出的北风凑成对子。红中刻子得 1 番。'
+      ]
+    }, {
+      title: ['White Dragon kong', '白板槓', '白板杠'],
+      description: [
+        'A discarded North makes the pair. The White Dragon kong earns the 1-fan dragon bonus.',
+        '食別家打出的北風做將。已開的白板槓得 1 番。',
+        '别家打出的北风凑成将牌。先前开的白板杠得 1 番。'
+      ]
+    }, {
+      title: ['One fan per dragon pung', '三元刻子逐組計番', '三元刻子逐组计番'],
+      description: [
+        'A discarded Red Dragon makes a second dragon pung. The Red and Green Dragon pungs each earn 1 fan, for 2 fan.',
+        '食別家打出的紅中，湊成第二組三元牌刻子。紅中同發財刻子各得 1 番，共 2 番。',
+        '别家打出的红中凑成第二组三元牌刻子。红中和发财刻子各得 1 番，共 2 番。'
+      ]
+    }],
+    seatWind: [{
+      title: ['South pung at the South seat', '南家的南風刻子', '南家的南风刻子'],
+      description: [
+        'A discarded Green Dragon completes the pair. The South pung matches the winner’s seat wind and earns 1 fan.',
+        '別家打出的發財湊成對子。南家的門風是南，南風刻子得 1 番。',
+        '别家打出的发财凑成对子。南家的门风是南，南风刻子得 1 番。'
+      ]
+    }, {
+      title: ['West pung at the West seat', '西家食西風', '西家胡西风'],
+      description: [
+        'A discarded West completes the pung. It matches the West seat and earns 1 fan.',
+        '食別家打出的西風湊成刻子。西家的門風是西，得 1 番。',
+        '别家打出的西风凑成刻子。西家的门风是西，得 1 番。'
+      ]
+    }, {
+      title: ['East counts twice', '一組東風計兩番', '一组东风计两番'],
+      description: [
+        'A discarded 2 Bamboo fills the 1–2–3 chow. An East pung at the East seat in the East round earns 1 fan for seat wind and 1 for round wind.',
+        '食別家打出的二索，湊成一、二、三索。東風圈的東家有東風刻子，門風、圈風各得 1 番，共 2 番。',
+        '别家打出的二条补成一、二、三条顺子。东风圈的东家有东风刻子，门风、圈风各得 1 番，共 2 番。'
+      ]
+    }],
+    roundWind: [{
+      title: ['East pung in the East round', '東風圈的東風刻子', '东风圈的东风刻子'],
+      description: [
+        'A discarded West completes the pair. The East pung matches the prevailing wind and earns 1 fan.',
+        '別家打出的西風湊成對子。東風刻子與圈風相同，得 1 番。',
+        '别家打出的西风凑成对子。东风刻子与圈风相同，得 1 番。'
+      ]
+    }, {
+      title: ['East kong at the North seat', '北家的東風槓', '北家的东风杠'],
+      description: [
+        'A discarded South makes the pair. At the North seat, the East kong earns 1 fan for round wind.',
+        '食別家打出的南風做將。北家的東風槓與圈風相同，得 1 番。',
+        '别家打出的南风凑成将牌。北家的东风杠与圈风相同，得 1 番。'
+      ]
+    }, {
+      title: ['Draw to complete an East pung', '自摸湊成東風刻子', '自摸凑成东风刻子'],
+      description: [
+        'Drawing East completes the round-wind pung. The East pung, the Green Dragon pung, and self-draw each earn 1 fan, for 3 fan.',
+        '摸到東風湊成圈風刻子。東風刻子、發財刻子和自摸各得 1 番，共 3 番。',
+        '摸到东风凑成圈风刻子。东风刻子、发财刻子和自摸各得 1 番，共 3 番。'
+      ]
+    }],
+    kongDraw: [{
+      title: ['Replacement tile completes the pair', '補牌湊成將眼', '补牌凑成将牌'],
+      description: [
+        'After a 9 Dots kong, the replacement North completes the pair. Kong draw and self-draw earn 1 fan each, for 2 fan.',
+        '開九筒槓後補到北風，湊成對子。槓上開花和自摸各得 1 番，共 2 番。',
+        '开九筒杠后补到北风，凑成对子。杠上开花和自摸各得 1 番，共 2 番。'
+      ]
+    }, {
+      title: ['Replacement tile completes a chow', '補牌湊成順子', '补牌凑成顺子'],
+      description: [
+        'After a Green Dragon kong, drawing 4 Characters as the replacement fills the 3–4–5 chow. The dragon kong, kong draw, and self-draw each earn 1 fan, for 3 fan.',
+        '開發財槓後補到四萬，湊成三、四、五萬。發財槓、槓上開花和自摸各得 1 番，共 3 番。',
+        '开发财杠后补到四万，凑成三、四、五万的顺子。发财杠、杠上开花和自摸各得 1 番，共 3 番。'
+      ]
+    }, {
+      title: ['Half flush with an East kong', '混一色配東風槓', '混一色配东风杠'],
+      description: [
+        'The replacement 6 Dots makes the pair after an East kong. Half flush earns 3 fan. East seat wind, East round wind, self-draw, and kong draw add 1 each, for 7 fan.',
+        '開東風槓後補到六筒做將。混一色有 3 番，東風同時是門風和圈風，各加 1 番。自摸和槓上開花各加 1 番，共 7 番。',
+        '开东风杠后补到六筒作将。混一色得 3 番，东风同时是门风和圈风，各加 1 番。自摸和杠上开花各加 1 番，共 7 番。'
+      ]
+    }]
   };
 
   const scoring = {
@@ -329,11 +499,12 @@
     columns: [['Pattern', '牌型', '牌型'], ['Condition', '條件', '条件'], ['Fan', '番數', '番数']],
     examplesTitle: ['Example winning hands', '食糊牌型示例', '胡牌牌型示例'],
     examplesIntro: [
-      'The gold outline marks the winning tile. Every example shows a South-seat winner in the East round.',
-      '金色外框標出食糊的一張牌。以下例子都是東風圈，由南家食糊。',
-      '金色边框标出胡牌的一张牌。以下示例都是东风圈，由南家胡牌。'
+      'The gold outline marks the winning tile. Each example shows the winner’s seat in the East round.',
+      '金色外框標出食糊的一張牌。以下例子都是東風圈，每副手牌都有標明勝者的座位。',
+      '金色边框标出胡牌的一张牌。以下示例都是东风圈，每副手牌都标明了胜者的座位。'
     ],
     exampleLabel: ['Example of {pattern}', '「{pattern}」示例', '“{pattern}”示例'],
+    exampleSeat: ['{wind} seat', '{wind}家', '{wind}家'],
     exampleTitle: ['Scoring examples', '計分例子', '计分示例'],
     example: [
       'A self-drawn half flush gives 3 + 1 = 4 fan. The base is 2⁴ = 16 points, so the winner collects 48 points. Each opponent pays 16.',
@@ -378,12 +549,20 @@
         rows: patterns.map(([key, fan, condition]) => [translations[key], condition[position], fan]),
         examplesTitle: scoring.examplesTitle[position],
         examplesIntro: scoring.examplesIntro[position],
+        exampleSeat: scoring.exampleSeat[position],
         winningTile: translations.winningTile,
-        examples: patterns.map(([key, , , id = key]) => ({
-          id,
-          label: scoring.exampleLabel[position].replace('{pattern}', translations[key]),
-          description: handDescriptions[id][position]
-        })),
+        examples: patterns.map(([key, , , id = key]) => {
+          const [original, ...additional] = handExamples[id].map(({ title, description }) => ({
+            title: title[position],
+            description: description[position]
+          }));
+          return {
+            id,
+            label: scoring.exampleLabel[position].replace('{pattern}', translations[key]),
+            ...original,
+            additional
+          };
+        }),
         exampleTitle: scoring.exampleTitle[position],
         example: scoring.example[position],
         discardExample: scoring.discardExample[position]

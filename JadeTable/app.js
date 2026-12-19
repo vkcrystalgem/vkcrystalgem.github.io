@@ -91,26 +91,44 @@
     }).reverse().join('');
   }
 
-  function renderWinningExamples(score) {
-    const examples = window.MahjongWinningExamples;
-    return score.examples.map(({ id, label, description }, index) => {
-      const { groups, winning, fan } = examples[index];
-      const hand = groups.map((group, groupIndex) => {
-        const tiles = group.map((tile, tileIndex) => {
-          const name = locale.tileLabel(preferences.lang, tile);
-          const isWinningTile = winning?.group === groupIndex && winning.index === tileIndex;
-          return window.MahjongTiles.render(tile, {
-            label: isWinningTile ? `${name} (${score.winningTile})` : name,
-            className: isWinningTile ? 'example-winning-tile' : ''
-          });
-        }).join('');
-        return `<span class="example-group">${tiles}</span>`;
+  function renderWinningHand(example, copy, score) {
+    const { groups, winning, fan, seat, selfDraw } = example;
+    const hand = groups.map((group, groupIndex) => {
+      const tiles = group.map((tile, tileIndex) => {
+        const name = locale.tileLabel(preferences.lang, tile);
+        const isWinningTile = winning?.group === groupIndex && winning.index === tileIndex;
+        return window.MahjongTiles.render(tile, {
+          label: isWinningTile ? `${name} (${score.winningTile})` : name,
+          className: isWinningTile ? 'example-winning-tile' : ''
+        });
       }).join('');
-      return `<article class="winning-example" id="rule-example-${id}" tabindex="-1">
-        <header><h3>${escape(score.rows[index][0])}</h3><span class="example-fan">${fan} ${escape(t('fan'))}</span></header>
-        <div class="example-hand" role="group" aria-label="${escape(label)}">${hand}</div>
-        <p>${escape(description)}</p>
-      </article>`;
+      return `<span class="example-group">${tiles}</span>`;
+    }).join('');
+    const seatLabel = score.exampleSeat.replace('{wind}', t(winds[seat - 27]));
+    const method = t(selfDraw ? 'selfDraw' : 'discardWin');
+
+    return `<article class="winning-example">
+      <header>
+        <div><h4>${escape(copy.title)}</h4><p class="example-context">${escape(seatLabel)} · ${escape(method)}</p></div>
+        <span class="example-fan">${fan} ${escape(t('fan'))}</span>
+      </header>
+      <div class="example-hand" role="group" aria-label="${escape(copy.title)}">${hand}</div>
+      <p>${escape(copy.description)}</p>
+    </article>`;
+  }
+
+  function renderWinningExamples(score) {
+    const examplesByPattern = new Map(window.MahjongWinningExamples.map((example) => [example.id, example]));
+    return score.examples.map((copy, index) => {
+      const example = examplesByPattern.get(copy.id);
+      const captions = [copy, ...copy.additional];
+      const cards = [example, ...example.additional].map((hand, handIndex) =>
+        renderWinningHand(hand, captions[handIndex], score)
+      ).join('');
+      return `<section class="winning-pattern" id="rule-example-${copy.id}" tabindex="-1">
+        <h3>${escape(score.rows[index][0])}</h3>
+        <div class="winning-pattern-grid">${cards}</div>
+      </section>`;
     }).join('');
   }
 
